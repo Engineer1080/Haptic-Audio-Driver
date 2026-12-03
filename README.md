@@ -10,7 +10,8 @@ Haptic Audio Driver (HAD) is a project to build a cross-platform audio driver fo
 | --- | --- |
 | Android | First implementation. The prototype is a native app for ARM64 phones, with the OnePlus 12 as the initial hardware target. A system-selectable audio output is a later integration. |
 | macOS | NO SPEAKER provides the original trackpad implementation. A HAD backend and system audio output are future work. |
-| Linux and Windows | Planned actuator backends and virtual audio outputs. |
+| Linux | User-space PipeWire virtual output with an experimental evdev force-feedback backend. See the [Linux setup and build guide](linux/README.md). |
+| Windows | Planned actuator backend and virtual audio output. |
 
 ## Android prototype
 
@@ -69,6 +70,7 @@ On Android 12 and later, HAD uses `VibratorManager` to enumerate actuators and t
 | --- | --- |
 | [Signal engine](engine/) | Platform-independent Kotlin/JVM module. Bounded mono PCM resampling, RMS and spectral analysis, LPC formant extraction and conversion to a timeline of frequency, level and duration. |
 | [Android app](app/) | Kotlin and Jetpack Compose, Android TTS, MediaExtractor and MediaCodec, AudioRecord, MediaProjection, and a vibrator backend with cancellation and duty limits. |
+| [Linux driver](linux/) | Selectable PipeWire output, bounded PCM monitor capture, and evdev rumble or periodic force feedback. |
 | [Original macOS implementation](docs/NO-SPEAKER.md) | The Swift command-line project and shell build scripts from NO SPEAKER. Build on a compatible Mac with `./build.sh`. |
 
 A single-carrier timeline lets the engine target narrow-band actuators that expose only one instantaneous frequency. New backends can translate the PCM/cue contract to their device APIs. The original Mac program continues to use its own synthesis pipeline. See the [upstream code analysis and experiment notes](docs/technical-notes.md).
@@ -81,7 +83,7 @@ Previews start at 8% normalized amplitude with a 20% ceiling. A burst lasts at m
 
 The live experiment uses Android 10+ `AudioPlaybackCapture`, `AudioRecord` and an explicitly authorized `MediaProjection` in a foreground service. The source must allow capture, run in the same user profile and use media, game or unknown audio usage. Spotify, YouTube, games and speech vary by app, content and policy. Protected or ineligible playback can produce silence. System alerts, call audio and other excluded stream types remain outside the experiment. Source playback and volume follow Android's existing routing. [Android capture documentation](https://developer.android.com/media/platform/av-capture)
 
-A selectable virtual speaker is a later platform integration. Android audio policy and its Audio HAL govern system output ports, and a stock Android app has no public API to publish an arbitrary global output port. A separate OEM/AOSP integration could provide a PCM sink that feeds the same signal engine. Desktop candidates include a macOS Core Audio Audio Server plug-in, a Linux PipeWire virtual sink and a Windows SysVAD-style endpoint. Each still needs a compatible actuator backend and physical validation. [Android audio policy](https://source.android.com/docs/core/audio/implement-policy) · [Apple Core Audio](https://developer.apple.com/documentation/coreaudio/creating-an-audio-server-driver-plug-in) · [PipeWire virtual sinks](https://docs.pipewire.org/page_module_loopback.html) · [Windows SysVAD](https://learn.microsoft.com/en-us/samples/microsoft/windows-driver-samples/sysvad-virtual-audio-device-driver-sample/)
+Linux uses a selectable PipeWire sink that feeds the shared signal engine. On Android, audio policy and the Audio HAL govern system output ports, and a stock Android app has no public API to publish an arbitrary global output port. A separate OEM/AOSP integration could provide a PCM sink. Future desktop integrations could use a macOS Core Audio Audio Server plug-in and a Windows SysVAD-style endpoint. [Android audio policy](https://source.android.com/docs/core/audio/implement-policy) · [Apple Core Audio](https://developer.apple.com/documentation/coreaudio/creating-an-audio-server-driver-plug-in) · [Windows SysVAD](https://learn.microsoft.com/en-us/samples/microsoft/windows-driver-samples/sysvad-virtual-audio-device-driver-sample/)
 
 ## Credits and license
 

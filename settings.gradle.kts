@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Haptic Audio Driver"
-include(":app", ":engine")
+include(":app", ":engine", ":linux")

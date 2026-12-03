@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-03
+
+- Added a Linux user-space driver with a selectable PipeWire sink, a dry run for routing checks, and an evdev backend for rumble and experimental periodic force feedback.
+- Added Linux x86-64 and ARM64 packaging, routing and hardware setup instructions, and automated backend tests.
+- Applied the project version to the Linux distribution and Android APK. The Android version code is now `3`.
+- Cross-compiled both Linux packages and passed the JVM tests. Live PipeWire routing and actuator output still require validation on Linux.
+
 ## 0.1.1 — 2026-12-03
 
 - Renamed the GitHub repository to `Haptic-Audio-Driver` and the Gradle project to **Haptic Audio Driver**.
