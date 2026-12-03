@@ -2,3 +2,8 @@ build/
 nospeaker
 .DS_Store
 dist/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.iml
